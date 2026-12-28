@@ -119,6 +119,12 @@ function baris(t){
     b.onclick = () => post("/batal/" + t.id);
     atas.append(b);
   }
+  if (t.ambil) {
+    const a = document.createElement("a");
+    a.className = "kecil"; a.href = "/berkas/" + t.id; a.textContent = "Simpan ke perangkat";
+    a.style.color = "#f9a8d4";
+    atas.append(a);
+  }
   ket.textContent = t.pesan; li.append(atas, ket);
   if (t.status === "jalan") {
     const p = document.createElement("progress"); p.max = 100; p.value = t.persen; li.append(p);

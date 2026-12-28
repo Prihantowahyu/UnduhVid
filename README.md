@@ -1,24 +1,24 @@
-# Pengunduh Video
+# UnduhCepat
 
-## Cara menjalankan (Windows)
-1. Sambungkan internet. Python dipasang otomatis bila belum ada.
-2. Klik dua kali `KLIK-DISINI.bat`. Browser terbuka sendiri.
-3. Tempel link, pilih kualitas, klik Unduh.
+Pengunduh video dan MP3 dari YouTube, X, Instagram, TikTok, dan Facebook.
 
-Jendela hitam jangan ditutup selama dipakai.
+## Pasang di Windows
+1. Klik **Code > Download ZIP** di halaman repository ini.
+2. Klik kanan zip > **Extract All** ke folder tetap, misalnya Documents.
+3. Klik dua kali `KLIK-DISINI.bat`. Python dipasang otomatis bila belum ada (perlu internet).
 
-Mac/Linux: `pip install -r requirements.txt` lalu `python3 app.py`.
+Selanjutnya cukup klik ikon **UnduhCepat** di Desktop. Jendela hitam jangan ditutup selama dipakai.
 
-## Fitur
-Pratinjau, antrean, batal, riwayat, pilih dan buka folder, ikon UnduhCepat di Desktop.
-Jangan memindahkan folder ini; jika dipindah, klik `KLIK-DISINI.bat` sekali lagi.
+## Jalankan di GitHub Codespaces
+Klik **Code > Codespaces > Create codespace**. Tunggu sampai aplikasi terbuka
+(atau buka tab **Ports**, port 5000). Biarkan port tetap **Private**.
+Setelah selesai, klik **Simpan ke perangkat**, lalu hentikan codespace.
 
-## Jika unduhan gagal
-Situs sering berubah. Perbarui dulu: `python -m pip install -U "yt-dlp[default]"`
+YouTube dan Instagram sering menolak Codespaces. Kuota gratis terbatas.
 
-## Batasan
-- Konten privat atau yang perlu login tidak didukung. Instagram kadang meminta login.
-- Foto saja (tanpa video) umumnya tidak bisa diunduh.
-- Hanya satu video per link.
-- Ketentuan layanan YouTube dan situs lain membatasi pengunduhan. Pakai untuk konten
-  sendiri atau yang diizinkan pemiliknya.
+## Jika gagal
+Tutup aplikasi lalu jalankan lagi; pembaruan dipasang otomatis oleh `KLIK-DISINI.bat`.
+
+## Catatan
+Konten privat tidak didukung. Unduh hanya konten milik sendiri atau yang diizinkan,
+dan perhatikan ketentuan layanan tiap situs.

@@ -18,6 +18,11 @@ SITUS = ("youtube.com", "youtu.be", "x.com", "twitter.com", "instagram.com",
 HALAMAN = Path(__file__).with_name("halaman.html")
 TUGAS = {}
 ANTREAN = queue.Queue()
+CODESPACES = os.environ.get("CODESPACES") == "true"
+HOST_DIIZINKAN = ["127.0.0.1", "localhost"]
+if CODESPACES:
+    HOST_DIIZINKAN.append("{}-5000.{}".format(
+        os.environ.get("CODESPACE_NAME"), os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN")))
 
 PESAN_ERROR = (
     (("private", "privat"), "Video ini privat, tidak bisa diunduh."),
@@ -114,7 +119,7 @@ def unduh(url, jenis, folder, lapor=lambda **k: None):
 
 @app.before_request
 def hanya_lokal():
-    if request.host.split(":")[0] not in ("127.0.0.1", "localhost"):
+    if request.host.split(":")[0] not in HOST_DIIZINKAN:
         abort(403)
 
 
@@ -131,7 +136,7 @@ def kerjakan(tugas):
         hasil = unduh(tugas["url"], tugas["jenis"], folder, lapor)
         lapor()
         tujuan = simpan(hasil)
-        tugas.update(status="selesai", persen=100, pesan="Selesai", judul=tujuan.name)
+        tugas.update(status="selesai", persen=100, pesan="Selesai", judul=tujuan.name, berkas=str(tujuan))
     except Exception as e:
         if tugas["batal"]:
             tugas.update(status="batal", pesan="Dibatalkan")
@@ -161,7 +166,10 @@ def data_json():
 
 @app.get("/")
 def beranda():
-    return send_file(HALAMAN)
+    html = HALAMAN.read_text(encoding="utf-8")
+    if CODESPACES:
+        html = html.replace("</style>", "#buka,#ubah{display:none}</style>")
+    return html
 
 
 @app.get("/tanda")
@@ -201,7 +209,15 @@ def mulai():
 @app.get("/antrean")
 def antrean():
     kunci = ("status", "persen", "pesan", "judul")
-    return jsonify([dict({k: t[k] for k in kunci}, id=i) for i, t in list(TUGAS.items())])
+    return jsonify([dict({k: t[k] for k in kunci}, id=i, ambil=CODESPACES and "berkas" in t) for i, t in list(TUGAS.items())])
+
+
+@app.get("/berkas/<id_>")
+def berkas(id_):
+    t = TUGAS.get(id_)
+    if not t or "berkas" not in t or not Path(t["berkas"]).is_file():
+        abort(404)
+    return send_file(t["berkas"], as_attachment=True)
 
 
 @app.post("/batal/<id_>")
@@ -277,5 +293,6 @@ if __name__ == "__main__":
     if sudah_jalan():
         webbrowser.open("http://127.0.0.1:5000")
     else:
-        threading.Timer(1.5, webbrowser.open, ["http://127.0.0.1:5000"]).start()
+        if not CODESPACES:
+            threading.Timer(1.5, webbrowser.open, ["http://127.0.0.1:5000"]).start()
         app.run(host="127.0.0.1", port=5000)
